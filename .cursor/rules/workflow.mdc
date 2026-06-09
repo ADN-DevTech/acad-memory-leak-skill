@@ -1,0 +1,45 @@
+---
+description: AutoCAD / RealDWG memory leak instrumentation workflow
+globs: ["**/*.cpp", "**/*.ps1", "**/*.bat", "**/*.py", "**/evidence/**"]
+alwaysApply: false
+---
+
+# AutoCAD / RealDWG Memory Leak Instrumentation
+
+Use this rule when the user asks about memory leaks, Private Bytes growth,
+GDI handle leaks, or heap analysis in AutoCAD or RealDWG C++ projects.
+
+## Quick Workflow
+
+1. **Confirm** — run `scripts/run_with_metering.ps1` (no elevation)
+2. **Trace** — run `scripts/run_with_wpa.ps1` (Admin) when leak confirmed
+3. **Snapshot** — run `scripts/dump_regions.ps1` before/after loop
+4. **Verify fix** — re-run metering with patched DLL, compare First/Last MB
+5. **Visualize** — `python scripts/plot_leak.py --leak ... --control ...`
+
+## Pass / Fail Condition
+
+- **Pass (no leak):** `Last Private MB ≈ First Private MB` (flat)
+- **Fail (leak):** `Last Private MB >> First Private MB` (growing)
+
+## Key Files
+
+- `core/workflow.md` — full workflow, env vars, troubleshooting
+- `core/output-format.md` — how to format results and reports
+- `templates/example/leaktest.cpp` — RealDWG repro reference
+- `templates/arx/leak_repro_arx.cpp` — AutoCAD ARX plugin template
+
+## Symbol Server
+
+Public: `https://symbols.autodesk.com`
+Microsoft: `https://msdl.microsoft.com/download/symbols`
+Missing PDB → https://aps.autodesk.com/get-help (attach CSV + ETL)
+
+## Required Env Vars Before Running
+
+```powershell
+$env:PAUSE_BEFORE_MS = "3000"   # baseline snapshot
+$env:PAUSE_AFTER_MS  = "5000"   # peak snapshot
+```
+
+Without these, the process may exit before the 200ms poller captures any samples.
