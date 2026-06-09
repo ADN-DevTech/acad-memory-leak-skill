@@ -1,0 +1,31 @@
+# Build artifacts
+*.exe
+*.pdb
+*.obj
+*.ilk
+*.lib
+*.exp
+
+# CMake / MSBuild intermediate
+out/
+x64/
+Debug/
+Release/
+
+# VS workspace state
+.vs/
+*.user
+*.suo
+*.tlog
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Evidence / output (user-generated, not tracked)
+evidence/
+*.etl
+*.csv
+*.stdout.txt
+*.stdin.txt

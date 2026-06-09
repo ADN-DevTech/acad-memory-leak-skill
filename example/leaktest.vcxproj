@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  leaktest.vcxproj — RealDWG memory leak repro (example for acad-memory-leak-skill)
+
+  Before building, set the REALDWG_SDK environment variable to your RealDWG SDK root:
+
+      set REALDWG_SDK=D:\RealDWG\RD27\RealDWG 2027
+
+  Or set it in Visual Studio: Project Properties > Configuration Properties > User Macros.
+
+  SDK root must contain:
+      inc\   — C++ headers  (dbents.h, dbapserv.h, ...)
+      lib\   — import libs  (acdb26.lib / acdb25.lib, AcPal.lib)
+      inc\rxsdk_Debugcfg.props    (RealDWG SDK property sheets)
+      inc\rxsdk_Releasecfg.props
+      inc\dbx.props
+
+  Output: $(REALDWG_SDK)\leaktest.exe
+  Copy leaktest.exe + leaktest.pdb next to acdb26.dll before running.
+-->
+<Project DefaultTargets="Build" ToolsVersion="15.0"
+  xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{BBD669F7-4ACA-4056-BD5F-20834526D774}</ProjectGuid>
+    <RootNamespace>leaktest</RootNamespace>
+    <CharacterSet>Unicode</CharacterSet>
+    <!-- Override on command line: msbuild /p:REALDWG_SDK="C:\path\to\sdk" -->
+    <REALDWG_SDK Condition="'$(REALDWG_SDK)'==''">REALDWG_SDK_NOT_SET</REALDWG_SDK>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')"
+            Label="LocalAppDataPlatform" />
+    <Import Project="$(REALDWG_SDK)\inc\rxsdk_Debugcfg.props" />
+    <Import Project="$(REALDWG_SDK)\inc\dbx.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')"
+            Label="LocalAppDataPlatform" />
+    <Import Project="$(REALDWG_SDK)\inc\rxsdk_Releasecfg.props" />
+    <Import Project="$(REALDWG_SDK)\inc\dbx.props" />
+  </ImportGroup>
+
+  <PropertyGroup Label="UserMacros" />
+
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.30128.1</_ProjectFileVersion>
+    <OutDir>$(REALDWG_SDK)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <TargetExt>.exe</TargetExt>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(REALDWG_SDK)\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeader />
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(REALDWG_SDK)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX64</TargetMachine>
+      <OutputFile>$(OutDir)$(ProjectName).exe</OutputFile>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="leaktest.cpp" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
