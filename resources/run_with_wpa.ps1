@@ -25,7 +25,7 @@ param(
     [string]$Dwg           = "",
     [string]$AcadScript    = "",   # AutoCAD: path to .scr file, passed as /b <script>
     [string]$OutDir        = ".",
-    [switch]$AcadSymSrv,           # add https://symbols.autodesk.com to symbol path
+    [switch]$AcadSymSrv,           # add https://symbols.autodesk.com (Autodesk public symbol server)
     [switch]$OpenWpa               # auto-launch WPA after capture
 )
 
@@ -153,7 +153,7 @@ $symCache = "C:\symbols"
 $symPath  = if ($env:_NT_SYMBOL_PATH) { $env:_NT_SYMBOL_PATH }
             else { "srv*$symCache*https://msdl.microsoft.com/download/symbols" }
 if ($AcadSymSrv -and $symPath -notmatch 'autodesk\.com') {
-    $symPath = "srv*$symCache*https://symbols.autodesk.com/download/symbols;$symPath"
+    $symPath = "srv*$symCache*https://symbols.autodesk.com;$symPath"
 }
 $localPaths = @((Split-Path $ExePath)) | Where-Object { Test-Path $_ }
 $symPath = ($localPaths + $symPath) -join ";"
@@ -161,6 +161,12 @@ $symPath = ($localPaths + $symPath) -join ";"
 Write-Host ""
 Write-Host "_NT_SYMBOL_PATH:"
 $symPath -split ";" | ForEach-Object { Write-Host "  $_" }
+Write-Host ""
+Write-Host "NOTE: If Autodesk frames show as raw addresses (no function names),"
+Write-Host "      stripped PDBs may not be published yet for this build."
+Write-Host "      The ETL still shows WHICH DLL is leaking by address range."
+Write-Host "      Raise a support ticket at https://aps.autodesk.com/get-help"
+Write-Host "      and attach: evidence CSV + $etl + DLL version."
 
 if ($OpenWpa -and (Test-Path $wpa)) {
     $env:_NT_SYMBOL_PATH = $symPath

@@ -36,6 +36,30 @@ This skill is about **AI-assisted instrumentation**, not just running scripts:
 
 ---
 
+## Symbol Server
+
+Symbols resolve Autodesk DLL stack frames (e.g. `acdb26.dll!AcFontManager::getFontMetrics`)
+to function names in WPA. Without them, WPA shows raw addresses — you can still see
+**which DLL** is allocating (by address range) but not the exact function.
+
+| Audience | Symbol path |
+|---|---|
+| **Autodesk internal** | `srv*C:\symbols*http://<internal-server>/symbols` |
+| **Public / external** | `srv*C:\symbols*https://symbols.autodesk.com` |
+
+**If `https://symbols.autodesk.com` returns no symbols for your build:**
+Autodesk may not yet have published stripped PDBs for that release.
+This skill is still useful — it confirms the leak exists, sizes it, and
+identifies the Autodesk DLL by address range. To get full stack resolution:
+
+> Raise a support ticket at **https://aps.autodesk.com/get-help** and attach
+> the memory leak evidence (Private Bytes CSV + ETL or WPA screenshot).
+> Include the exact DLL version (`Get-Item acdb26.dll | Select VersionInfo`).
+> Autodesk support can reproduce internally with full symbols and identify
+> the leaking call site.
+
+---
+
 ## Prerequisites
 
 | Tool | Purpose | Where |

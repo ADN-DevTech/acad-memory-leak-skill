@@ -1,0 +1,10 @@
+{
+  "name": "acad-memory-leak",
+  "version": "0.1.0",
+  "description": "Instrumentation skill for measuring, tracing, and verifying memory leaks in AutoCAD / RealDWG C++ projects using ETW, WPA, and Private Bytes metering.",
+  "author": "Autodesk Developer Network (ADN)",
+  "repository": "https://github.com/ADN-DevTech/acad-memory-leak-skill",
+  "skills": [
+    "skills/acad-memory-leak"
+  ]
+}

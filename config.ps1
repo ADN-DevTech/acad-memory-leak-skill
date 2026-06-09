@@ -20,5 +20,14 @@ $EVIDENCE_DIR = "$PSScriptRoot\evidence"
 # --- Symbol servers -----------------------------------------
 $SYM_CACHE       = "C:\symbols"
 $SYM_MS          = "srv*$SYM_CACHE*https://msdl.microsoft.com/download/symbols"
-$SYM_AUTODESK    = "srv*$SYM_CACHE*https://symbols.autodesk.com/download/symbols"
+
+# Public Autodesk symbol server.
+# If symbols are missing (stripped PDBs not yet published for your build):
+#   - WPA still shows which DLL is leaking by address range
+#   - Raise a ticket at https://aps.autodesk.com/get-help with your evidence CSV + ETL
+$SYM_AUTODESK    = "srv*$SYM_CACHE*https://symbols.autodesk.com"
+
+# Autodesk internal only — replace with your internal server if applicable
+# $SYM_AUTODESK  = "srv*$SYM_CACHE*http://<internal-symbol-server>/symbols"
+
 $NT_SYMBOL_PATH  = "$SYM_AUTODESK;$SYM_MS"
