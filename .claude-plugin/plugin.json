@@ -1,0 +1,5 @@
+{
+  "name": "acad-memory-leak",
+  "description": "Instrumentation skill for confirming, sizing, and verifying memory leaks in AutoCAD or RealDWG C++ projects",
+  "version": "0.1.0"
+}
